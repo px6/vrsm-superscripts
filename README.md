@@ -9,6 +9,7 @@ Whenever I make something that might be useful to someone else (and I'm not too 
 | Utility | Version | What it does |
 | --- | --- | --- |
 | [LinkedIn Clipboard Image Paste](scripts/linkedin-clipboard-image-paste/README.md) | 1.1.0 | Lets you paste screenshots and clipboard images into LinkedIn posts. |
+| [ChatGPT Enhancements](scripts/chatgpt-enhancements/README.md) | 1.0.0 | Restores middle-click and Ctrl-click new chat navigation. |
 
 ## Installation
 

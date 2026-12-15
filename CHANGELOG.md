@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-16
+
+### Added
+- [ChatGPT Enhancements v1.0.0](scripts/chatgpt-enhancements/README.md).
+
 ## 2026-12-08
 
 ### Added

@@ -8,8 +8,9 @@ Whenever I make something that might be useful to someone else (and I'm not too 
 
 | Utility | Version | What it does |
 | --- | --- | --- |
-| [LinkedIn Clipboard Image Paste](scripts/linkedin-clipboard-image-paste/README.md) | 1.1.0 | Lets you paste screenshots and clipboard images into LinkedIn posts. |
-| [ChatGPT Enhancements](scripts/chatgpt-enhancements/README.md) | 1.0.0 | Restores middle-click and Ctrl-click new chat navigation. |
+| [LinkedIn Clipboard Image Paste](scripts/linkedin-clipboard-image-paste/README.md) | 1.1.1 | Lets you paste screenshots and clipboard images into LinkedIn posts. |
+| [ChatGPT Enhancements](scripts/chatgpt-enhancements/README.md) | 1.0.1 | Restores middle-click and Ctrl-click new chat navigation. |
+| [HoverCopy](scripts/hovercopy/README.md) | 1.0.1 | Copies the hovered hyperlink URL with Ctrl+C. |
 
 ## Installation
 
@@ -21,4 +22,4 @@ Each script can be installed independently. Websites change over time, so some s
 
 [MIT](LICENSE)
 
-A collection by [VRSM Labs](https://vrsm.cc) / [Pax Red](https://pax.red).
+A collection by [VRSM Labs](https://vrsm.eu/) / [Pax Red](https://pax.red).

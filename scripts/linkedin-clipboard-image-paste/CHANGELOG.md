@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1 (2026-12-16)
+
+- Standardized VRSM Labs branding and userscript metadata.
+- Migrated the namespace to https://vrsm.eu/.
+
 ## v1.1.0 (2026-12-08)
 
 ### Initial public release

@@ -1,13 +1,14 @@
 // ==UserScript==
 // @name         VRSM ChatGPT Enhancements
 // @namespace    https://vrsm.eu/
-// @version      1.0.0
-// @description  Restore familiar browser navigation and add modular ChatGPT enhancements.
-// @author       Pax Red / VRSM Labs
+// @version      1.0.1
+// @description  Restore familiar browser navigation and add modular ChatGPT enhancements. By VRSM Labs.
+// @author       Pax Red
+// @homepageURL  https://vrsm.eu/
+// @license      MIT
 // @match        https://chatgpt.com/*
 // @grant        GM_openInTab
 // @run-at       document-start
-// @license      MIT
 // ==/UserScript==
 
 (() => {

@@ -2,8 +2,12 @@
 
 ## 2026-12-16
 
+### Changed
+- Standardized metadata and branding across LinkedIn Clipboard Image Paste v1.1.1, ChatGPT Enhancements v1.0.1 and HoverCopy v1.0.1.
+
 ### Added
 - [ChatGPT Enhancements v1.0.0](scripts/chatgpt-enhancements/README.md).
+- [HoverCopy v1.0.0](scripts/hovercopy/README.md).
 
 ## 2026-12-08
 

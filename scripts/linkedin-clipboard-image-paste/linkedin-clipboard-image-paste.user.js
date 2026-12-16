@@ -1,7 +1,11 @@
 // ==UserScript==
 // @name         LinkedIn Clipboard Image Paste
-// @namespace    vrsm.cc
-// @version      1.1.0
+// @namespace    https://vrsm.eu/
+// @version      1.1.1
+// @description  Paste clipboard images into LinkedIn posts. By VRSM Labs.
+// @author       Pax Red
+// @homepageURL  https://vrsm.eu/
+// @license      MIT
 // @match        https://www.linkedin.com/*
 // @grant        none
 // @inject-into  page

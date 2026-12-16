@@ -1,6 +1,6 @@
 # LinkedIn Clipboard Image Paste
 
-v1.1.0
+v1.1.1
 
 I rarely post on [LinkedIn](https://www.linkedin.com/), but recently felt like sharing an update on [SY-01](https://pax.red/archive/sy-01), my artificial life simulation. While putting the post together, I realized I couldn't simply paste screenshots from my clipboard.
 
@@ -52,3 +52,7 @@ The script declares no privileged userscript grants, matches only https://www.li
 This is an independent utility, not affiliated with or endorsed by LinkedIn.
 
 [MIT license](../../LICENSE)
+
+Developed by [Pax Red](https://pax.red) at [VRSM Labs](https://vrsm.eu/).
+
+**Upgrade note:** The namespace changed from `vrsm.cc` to `https://vrsm.eu/`. Replace the existing installed script rather than installing a duplicate.

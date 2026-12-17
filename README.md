@@ -16,7 +16,11 @@ Whenever I make something that might be useful to someone else (and I'm not too 
 
 Install a userscript manager such as [Tampermonkey](https://www.tampermonkey.net/) or [Violentmonkey](https://violentmonkey.github.io/), then pick a script from the list above. You can simply copy the entire `.user.js` file into a new script in your userscript manager, save it and reload the relevant website.
 
-Each script can be installed independently. Websites change over time, so some scripts may occasionally need an update.
+Each script can be installed independently.
+
+## Compatibility and Maintenance
+
+These scripts were originally created to solve specific problems I encountered in my own workflows. As websites and platforms change, some scripts may become outdated or unnecessary if the original issue is resolved natively. Continuous maintenance is not guaranteed, but I'll update them whenever needed and time permits.
 
 ## License
 

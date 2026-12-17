@@ -9,3 +9,36 @@ Thumbs.db
 
 # Local agent instructions
 AGENTS.md
+
+# Generated command-line artifacts
+system-commandline-sentinel-files/
+dotnet-suggest-registration-*
+node-compile-cache/
+.cache/
+.npm/
+coverage/
+*.tmp
+*.temp
+*.swp
+*.swo
+*.bak
+
+# Local credentials and private keys
+.git-credentials
+.netrc
+_npmrc
+.npmrc
+credentials.json
+secrets.json
+*.pem
+*.key
+*.pfx
+*.p12
+*.jks
+*.keystore
+
+# Local editor and OS files
+.vscode/
+.idea/
+Desktop.ini
+$RECYCLE.BIN/

@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-17 (v1.2.2)
+
+### Fixed
+- HoverCopy v1.2.2: remove shared clipboard blocking, simplify hover detection and prioritize newer copy requests within the same page.
+
+## 2026-12-17 (v1.2.1)
+
+### Fixed
+- HoverCopy v1.2.1: improve hover recovery, shortcut reliability, media detection and fullscreen clipboard feedback.
+
 ## 2026-12-17 (v1.2.0)
 
 ### Added

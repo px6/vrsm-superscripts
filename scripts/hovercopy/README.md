@@ -1,11 +1,11 @@
-# HoverCopy v1.1.1
+# HoverCopy v1.2.0
 
-Copy hovered links and images directly to your clipboard.
+Copy hovered links, images, GIF frames and video thumbnails or frames directly to your clipboard.
 
 | Shortcut | Action |
 | --- | --- |
 | Ctrl+C | Copy the hovered hyperlink’s absolute HTTP(S) URL to the clipboard. |
-| Ctrl+X | Copy the hovered image to the clipboard as PNG image data. |
+| Ctrl+X | Copy the hovered image, GIF frame, video thumbnail or video frame to the clipboard as PNG image data. |
 
 A small confirmation appears in the bottom-right corner.
 
@@ -17,14 +17,16 @@ Copy [hovercopy.user.js](hovercopy.user.js) into Tampermonkey or a compatible us
 
 - Works on genuine links, including linked images and relative URLs.
 - Copies loaded HTML images, including linked images and images under clickable overlays within the same link or button, without removing them from the page.
+- Detects loaded videos, their poster thumbnails, and single-URL CSS background images dynamically, including clickable overlays where possible.
+- Captures the current video frame when available; uses the poster for unstarted videos with a poster.
 - Preserves normal copying and cutting when text is selected, an editable field is focused or hovered, or no eligible target is under the pointer.
 - Requires pointer movement within the page before the first copy.
 
 ## Permissions and limitations
 
-Runs on HTTP(S) pages. Uses GM_setClipboard for links and the browser Clipboard API for PNG image data. If direct image conversion fails, GM_xmlhttpRequest can retrieve the image from its HTTP(S) URL using an anonymous request. The wildcard connect permission supports images hosted on different domains. Network retrieval occurs only after the image shortcut is invoked. No persistent storage or external dependencies.
+Runs on HTTP(S) pages. Uses GM_setClipboard for links and the browser Clipboard API for PNG image data. For poster and background URLs or when direct image conversion fails, GM_xmlhttpRequest can retrieve the image from its HTTP(S) URL using an anonymous request. The wildcard connect permission supports images hosted on different domains. Network retrieval occurs only after the image shortcut is invoked. No persistent storage or external dependencies.
 
-Image clipboard support requires a compatible browser and secure context. Cross-origin retrieval may fail due to server restrictions or authentication requirements. Animated images are copied as a static PNG frame. CSS background images, inline SVG elements, inaccessible shadow DOM, restricted browser pages and unsupported frames are not covered. Browser clipboard behavior has not yet been verified manually.
+Image clipboard support requires a compatible browser and secure context. Cross-origin retrieval may fail due to server restrictions or authentication requirements. GIFs and other animated images are copied as a static PNG, not an animated GIF. Canvas may capture the first animation frame instead of the currently displayed frame. DRM-protected or cross-origin video frames may be unavailable. Complex CSS backgrounds, inline SVG elements, inaccessible shadow DOM, restricted browser pages and unsupported frames are not covered. Browser clipboard behavior has not yet been verified manually.
 
 MIT licensed.
 

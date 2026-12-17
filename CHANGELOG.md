@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-17 (v1.2.0)
+
+### Added
+- HoverCopy v1.2.0: copy video thumbnails, video frames and CSS background images to the clipboard with Ctrl+X, including static PNG captures of GIF images.
+
 ## 2026-12-17 (fix)
 
 ### Fixed

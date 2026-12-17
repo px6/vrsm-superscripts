@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.0 (2026-12-17)
+
+- Added Ctrl+X support for video posters, video frames and single-URL CSS background images to the clipboard as PNG.
+- Unified dynamic image and video detection, including animated GIF images copied as static PNG frames.
+
 ## 1.1.1 (2026-12-17)
 
 - Fixed image detection when clickable wrappers or overlays intercept the pointer.

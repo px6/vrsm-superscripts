@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1 (2026-12-17)
+
+- Fixed image detection when clickable wrappers or overlays intercept the pointer.
+
 ## 1.1.0 (2026-12-17)
 
 - Added Ctrl+X to copy hovered images to the clipboard as PNG.

@@ -1,4 +1,4 @@
-# HoverCopy v1.1.0
+# HoverCopy v1.1.1
 
 Copy hovered links and images directly to your clipboard.
 
@@ -16,7 +16,7 @@ Copy [hovercopy.user.js](hovercopy.user.js) into Tampermonkey or a compatible us
 ## Behavior
 
 - Works on genuine links, including linked images and relative URLs.
-- Copies loaded HTML images, including linked images, without removing them from the page.
+- Copies loaded HTML images, including linked images and images under clickable overlays within the same link or button, without removing them from the page.
 - Preserves normal copying and cutting when text is selected, an editable field is focused or hovered, or no eligible target is under the pointer.
 - Requires pointer movement within the page before the first copy.
 

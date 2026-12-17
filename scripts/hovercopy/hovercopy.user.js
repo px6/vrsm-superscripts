@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         HoverCopy
 // @namespace    https://vrsm.eu/
-// @version      1.1.0
+// @version      1.1.1
 // @description  Copy hovered links to the clipboard with Ctrl+C and images to the clipboard with Ctrl+X. By VRSM Labs.
 // @author       Pax Red
 // @homepageURL  https://vrsm.eu/
@@ -47,9 +47,26 @@
   }
 
   function imageSource(hit) {
-    const image = hit?.closest('img');
-    if (image?.complete && image.naturalWidth) return image;
-    return null;
+    const [x, y] = cursor;
+    const visibleAt = image => {
+      if (!image?.complete || !image.naturalWidth) return false;
+      const rect = image.getBoundingClientRect();
+      const style = getComputedStyle(image);
+      return rect.width > 0 && rect.height > 0 &&
+        x >= rect.left && x < rect.right && y >= rect.top && y < rect.bottom &&
+        style.visibility === 'visible' && Number(style.opacity) > 0;
+    };
+    const direct = hit?.closest('img');
+    if (visibleAt(direct)) return direct;
+    const owner = hit?.closest('a[href], button, [role="link"], [role="button"]');
+    if (!owner) return null;
+    const stack = document.elementsFromPoint(x, y);
+    for (const element of stack) {
+      const image = element.closest('img');
+      if (image && owner.contains(image) && visibleAt(image)) return image;
+    }
+    const candidates = [...owner.querySelectorAll('img')].filter(visibleAt);
+    return candidates.length === 1 ? candidates[0] : null;
   }
 
   function pngBlob(image) {

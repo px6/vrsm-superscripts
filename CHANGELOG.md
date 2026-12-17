@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-17 (fix)
+
+### Fixed
+- HoverCopy v1.1.1: detect images inside clickable links and buttons.
+
 ## 2026-12-17
 
 ### Added

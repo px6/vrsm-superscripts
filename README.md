@@ -10,7 +10,7 @@ Whenever I make something that might be useful to someone else (and I'm not too 
 | --- | --- | --- |
 | [LinkedIn Clipboard Image Paste](scripts/linkedin-clipboard-image-paste/README.md) | 1.1.1 | Lets you paste screenshots and clipboard images into LinkedIn posts. |
 | [ChatGPT Enhancements](scripts/chatgpt-enhancements/README.md) | 1.0.1 | Restores middle-click and Ctrl-click new chat navigation. |
-| [HoverCopy](scripts/hovercopy/README.md) | 1.1.0 | Copies hovered links (Ctrl+C) and images (Ctrl+X) to the clipboard on any website. |
+| [HoverCopy](scripts/hovercopy/README.md) | 1.1.1 | Copies hovered links (Ctrl+C) and images (Ctrl+X) to the clipboard on any website. |
 
 ## Installation
 

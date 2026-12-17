@@ -1,14 +1,16 @@
 // ==UserScript==
 // @name         HoverCopy
 // @namespace    https://vrsm.eu/
-// @version      1.0.1
-// @description  Copy the URL under your cursor with Ctrl+C. By VRSM Labs.
+// @version      1.1.0
+// @description  Copy hovered links to the clipboard with Ctrl+C and images to the clipboard with Ctrl+X. By VRSM Labs.
 // @author       Pax Red
 // @homepageURL  https://vrsm.eu/
 // @license      MIT
 // @match        http://*/*
 // @match        https://*/*
 // @grant        GM_setClipboard
+// @grant        GM_xmlhttpRequest
+// @connect      *
 // @run-at       document-idle
 // ==/UserScript==
 
@@ -26,7 +28,7 @@
   document.addEventListener('pointerleave', () => { cursor = null; });
   window.addEventListener('blur', () => { cursor = null; });
 
-  function showToast() {
+  function showToast(message) {
     if (!toast || !toast.isConnected) {
       toast = document.createElement('div');
       toast.setAttribute('role', 'status');
@@ -37,16 +39,81 @@
         font: '13px system-ui, sans-serif', pointerEvents: 'none',
         boxShadow: '0 2px 12px #0003'
       });
-      toast.textContent = 'Link copied';
       document.documentElement.append(toast);
     }
+    toast.textContent = message;
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => toast.remove(), 1300);
   }
 
+  function imageSource(hit) {
+    const image = hit?.closest('img');
+    if (image?.complete && image.naturalWidth) return image;
+    return null;
+  }
+
+  function pngBlob(image) {
+    return new Promise((resolve, reject) => {
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = image.naturalWidth;
+        canvas.height = image.naturalHeight;
+        if (!canvas.width || !canvas.height) throw new Error('Empty image');
+        canvas.getContext('2d').drawImage(image, 0, 0);
+        canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error('PNG conversion failed')), 'image/png');
+      } catch (error) {
+        reject(error);
+      }
+    });
+  }
+
+  async function loadPNG(image) {
+    try {
+      return await pngBlob(image);
+    } catch (error) {
+      const url = new URL(image.currentSrc || image.src, document.baseURI);
+      if (!['http:', 'https:'].includes(url.protocol)) throw error;
+      const blob = await new Promise((resolve, reject) => {
+        GM_xmlhttpRequest({
+          method: 'GET', url: url.href, responseType: 'blob',
+          anonymous: true, timeout: 15000,
+          onload: response => {
+            if (response.status < 200 || response.status >= 300 ||
+                !response.response?.size) reject(new Error('Image fetch failed'));
+            else resolve(response.response);
+          },
+          onerror: reject, ontimeout: reject, onabort: reject
+        });
+      });
+      const objectURL = URL.createObjectURL(blob);
+      try {
+        const decoded = new Image();
+        decoded.src = objectURL;
+        await decoded.decode();
+        return await pngBlob(decoded);
+      } finally {
+        URL.revokeObjectURL(objectURL);
+      }
+    }
+  }
+
+  async function copyImage(image) {
+    try {
+      if (!navigator.clipboard?.write || typeof ClipboardItem !== 'function')
+        throw new Error('Image clipboard unavailable');
+      await navigator.clipboard.write([new ClipboardItem({
+        'image/png': loadPNG(image)
+      })]);
+      showToast('Image copied');
+    } catch (error) {
+      showToast('Unable to copy image');
+      console.warn('HoverCopy: image clipboard write failed', error);
+    }
+  }
+
   window.addEventListener('keydown', e => {
     if (!e.ctrlKey || e.altKey || e.shiftKey || e.metaKey ||
-        e.key.toLowerCase() !== 'c' || e.repeat || e.isComposing ||
+        !['c', 'x'].includes(e.key.toLowerCase()) || e.repeat || e.isComposing ||
         e.defaultPrevented || !cursor) return;
     if (window.getSelection()?.toString()) return;
     const active = e.composedPath()[0];
@@ -54,6 +121,14 @@
     const editable = el => el instanceof Element &&
       (el.isContentEditable || el.closest('input, textarea, select, [role="textbox"]'));
     if (editable(active) || editable(hit)) return;
+    if (e.key.toLowerCase() === 'x') {
+      const image = imageSource(hit);
+      if (!image) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      void copyImage(image);
+      return;
+    }
     const link = hit?.closest('a[href], area[href]');
     if (!link) return;
     let url;
@@ -64,7 +139,7 @@
       GM_setClipboard(url.href, 'text');
       e.preventDefault();
       e.stopImmediatePropagation();
-      showToast();
+      showToast('Link copied');
     } catch (error) {
       console.warn('HoverCopy: clipboard write failed', error);
     }

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-17
+
+### Added
+- HoverCopy v1.1.0: copy hovered images to the clipboard as PNG with Ctrl+X.
+
 ## 2026-12-16
 
 ### Changed

@@ -1,6 +1,13 @@
-# HoverCopy v1.0.1
+# HoverCopy v1.1.0
 
-Hover over a hyperlink and press **Ctrl+C** to copy its absolute HTTP(S) destination URL. A small confirmation appears in the bottom-right corner.
+Copy hovered links and images directly to your clipboard.
+
+| Shortcut | Action |
+| --- | --- |
+| Ctrl+C | Copy the hovered hyperlink’s absolute HTTP(S) URL to the clipboard. |
+| Ctrl+X | Copy the hovered image to the clipboard as PNG image data. |
+
+A small confirmation appears in the bottom-right corner.
 
 ## Installation
 
@@ -9,13 +16,15 @@ Copy [hovercopy.user.js](hovercopy.user.js) into Tampermonkey or a compatible us
 ## Behavior
 
 - Works on genuine links, including linked images and relative URLs.
-- Preserves normal copying when text is selected, an editable field is focused or hovered, or no eligible link is under the pointer.
-- Ignores ordinary buttons and non-HTTP(S) destinations.
+- Copies loaded HTML images, including linked images, without removing them from the page.
+- Preserves normal copying and cutting when text is selected, an editable field is focused or hovered, or no eligible target is under the pointer.
 - Requires pointer movement within the page before the first copy.
 
 ## Permissions and limitations
 
-Runs on HTTP(S) pages and uses GM_setClipboard only after the keyboard shortcut. Reads the hovered link and selection locally; no network requests, storage, or external dependencies. Adds a temporary confirmation element to the page. Browser tabs, the address bar, restricted browser pages and links inside inaccessible shadow DOM are not supported. Sites or frames that block userscripts may not work. Browser behavior has not yet been verified manually.
+Runs on HTTP(S) pages. Uses GM_setClipboard for links and the browser Clipboard API for PNG image data. If direct image conversion fails, GM_xmlhttpRequest can retrieve the image from its HTTP(S) URL using an anonymous request. The wildcard connect permission supports images hosted on different domains. Network retrieval occurs only after the image shortcut is invoked. No persistent storage or external dependencies.
+
+Image clipboard support requires a compatible browser and secure context. Cross-origin retrieval may fail due to server restrictions or authentication requirements. Animated images are copied as a static PNG frame. CSS background images, inline SVG elements, inaccessible shadow DOM, restricted browser pages and unsupported frames are not covered. Browser clipboard behavior has not yet been verified manually.
 
 MIT licensed.
 
